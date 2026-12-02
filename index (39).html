@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced English Proficiency Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --ink: #16241f;
+    --ink-soft: #4b5b54;
+    --paper: #f4efe4;
+    --paper-card: #fffdf8;
+    --line: #ddd3bd;
+    --pine: #10362b;
+    --pine-light: #1c5240;
+    --gold: #b4863b;
+    --gold-soft: #e8d6ac;
+    --terracotta: #a8492f;
+    --ok: #1c6e4a;
+    --ok-bg: #e4f2ea;
+    --bad: #a8402d;
+    --bad-bg: #fbe9e4;
+    --shadow: 0 10px 30px -14px rgba(16,54,43,0.28);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    line-height: 1.7;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(180,134,59,0.08), transparent 40%),
+      radial-gradient(circle at 90% 92%, rgba(16,54,43,0.07), transparent 45%);
+  }
+  body.exam-active { -webkit-user-select: none; user-select: none; }
+  body.exam-active input, body.exam-active textarea, body.exam-active select { user-select: text; -webkit-user-select: text; }
+
+  ::selection { background: var(--gold-soft); }
+
+  /* ---------- Top masthead ---------- */
+  .top-bar {
+    background: linear-gradient(155deg, var(--pine) 0%, #0c2a21 65%, #0a231b 100%);
+    color: #f4efe4;
+    padding: 34px 24px 26px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-bar::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(115deg, rgba(244,239,228,0.035) 0 2px, transparent 2px 26px);
+    pointer-events: none;
+  }
+  .top-bar .eyebrow {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin: 0 0 10px 0;
+    opacity: 0.9;
+  }
+  .top-bar h1 {
+    margin: 0 0 10px 0;
+    font-family: 'Playfair Display', 'Source Serif 4', Georgia, serif;
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: 0.3px;
+    position: relative;
+  }
+  .top-bar p {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 13.5px;
+    letter-spacing: 0.2px;
+    color: #d9e4dc;
+    position: relative;
+  }
+  .top-bar .divider-orn {
+    width: 64px; height: 2px; margin: 16px auto 0 auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    position: relative;
+  }
+
+  /* ---------- Status / progress bar ---------- */
+  .status-bar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(244,239,228,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
+  }
+  .status-row {
+    max-width: 920px; margin: 0 auto;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap; justify-content: space-between;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+  }
+  .status-chip {
+    font-size: 12.5px;
+    color: var(--pine);
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .status-chip.timer { font-weight: 700; color: var(--pine); border-color: var(--gold-soft); background: #fbf4e2; }
+  .status-chip.timer.low { color: #fff; border-color: var(--bad); background: var(--terracotta); animation: pulseLow 1.4s ease-in-out infinite; }
+  @keyframes pulseLow { 0%,100% { opacity: 1; } 50% { opacity: 0.72; } }
+  .status-chip.switches { color: #7a4a2f; }
+  .status-chip.elapsed { color: #3d5a4c; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 12.5px; font-weight: 600;
+    text-decoration: none;
+    color: var(--pine);
+    border: 1px solid var(--pine);
+    border-radius: 999px;
+    padding: 5px 12px;
+    transition: all 0.15s ease;
+  }
+  .nav-links a:hover { background: var(--pine); color: #f4efe4; }
+
+  .progress-track {
+    max-width: 920px; margin: 9px auto 0 auto;
+    width: 100%; height: 7px;
+    background: #e3dcc9;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--pine-light)); transition: width 0.4s ease; }
+  .progress-label {
+    max-width: 920px; margin: 5px auto 0 auto;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 11.5px; color: var(--ink-soft); text-align: right;
+  }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 26px 18px 110px 18px; }
+
+  /* ---------- Name box ---------- */
+  .name-box {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+  .name-box label {
+    display: block; margin-bottom: 8px; font-weight: 700;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 13px; letter-spacing: 0.3px; color: var(--pine);
+    text-transform: uppercase;
+  }
+  .name-box input {
+    width: 100%; padding: 10px 12px; font-size: 15.5px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    border: 1px solid #c9bfa6; border-radius: 6px; background: #fffefb;
+  }
+  .name-box input:focus { outline: 2px solid var(--gold-soft); border-color: var(--gold); }
+
+  /* ---------- Note / callout ---------- */
+  .note-box {
+    background: #fbf4e2;
+    border: 1px solid var(--gold-soft);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin: 6px 0 18px 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 13.5px;
+    color: #5c4a24;
+  }
+
+  /* ---------- Part headers ---------- */
+  .part-header {
+    margin: 44px 0 6px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--pine);
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .part-header h2 {
+    margin: 0; font-size: 21px;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--pine); letter-spacing: 0.2px;
+  }
+  .part-pending {
+    background: #fbf2df; border: 1px dashed var(--gold);
+    border-radius: 8px; padding: 14px 16px; margin: 10px 0;
+    font-family: 'Inter', sans-serif; font-size: 13.5px; color: #6b552b;
+  }
+
+  .sub-header {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-weight: 700; font-size: 14.5px;
+    color: #fffdf8;
+    background: var(--pine-light);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin: 26px 0 4px 0;
+  }
+  .sub-instructions {
+    font-family: 'Inter', sans-serif;
+    font-style: italic; font-size: 12.5px;
+    color: var(--ink-soft); margin: 6px 0 14px 0;
+  }
+
+  /* ---------- Question cards ---------- */
+  .card {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(16,54,43,0.03);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { box-shadow: var(--shadow); border-color: #cbbf9f; }
+  .q-text { font-size: 15.5px; margin-bottom: 10px; }
+  .q-num {
+    font-weight: 700; color: #fff; margin-right: 8px;
+    background: var(--pine); border-radius: 6px;
+    padding: 1px 8px; font-family: 'Inter', sans-serif; font-size: 13px;
+  }
+  .manual-tag {
+    font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+    color: var(--terracotta); background: #fbe9e4;
+    border-radius: 999px; padding: 2px 8px; margin-left: 6px;
+    vertical-align: middle; letter-spacing: 0.3px;
+  }
+
+  .options-grid { display: grid; gap: 8px; margin-top: 8px; }
+  .option-label {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 14.5px; padding: 9px 12px;
+    border: 1px solid #d8cfb6; border-radius: 8px;
+    background: #fffefb; cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .option-label:hover { border-color: var(--gold); background: #fbf6e9; }
+  .option-label input { accent-color: var(--pine); width: 15px; height: 15px; }
+  .option-label.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .option-label.incorrect { background: var(--bad-bg); border-color: var(--bad); }
+
+  .text-input {
+    width: 100%; padding: 9px 11px; font-size: 14.5px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    border: 1px solid #c9bfa6; border-radius: 6px; background: #fffefb;
+    margin-top: 4px;
+  }
+  .text-input:focus { outline: 2px solid var(--gold-soft); border-color: var(--gold); }
+  .text-input.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .text-input.incorrect { background: var(--bad-bg); border-color: var(--bad); }
+
+  .inline-blank {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 14.5px;
+    border: none; border-bottom: 2px solid var(--gold);
+    background: #fbf6e9;
+    padding: 2px 6px; margin: 0 2px;
+    min-width: 92px; border-radius: 3px 3px 0 0;
+  }
+  .inline-blank:focus { outline: none; border-bottom-color: var(--pine); background: #fff8e6; }
+  .inline-blank.correct { background: var(--ok-bg); border-bottom-color: var(--ok); }
+  .inline-blank.incorrect { background: var(--bad-bg); border-bottom-color: var(--bad); }
+  select.inline-blank { min-width: 240px; }
+
+  .passage-box {
+    font-size: 15.5px;
+    background: #fffefb;
+    line-height: 1.85;
+  }
+  .passage-box strong { color: var(--pine); }
+
+
+  .essay-area {
+    width: 100%; min-height: 210px; padding: 12px 14px; font-size: 15px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    border: 1px solid #c9bfa6; border-radius: 8px; background: #fffefb;
+    resize: vertical; margin-top: 6px; line-height: 1.75;
+  }
+  .essay-area:focus { outline: 2px solid var(--gold-soft); border-color: var(--gold); }
+  .essay-meta {
+    font-family: 'Inter', sans-serif; font-size: 12px; color: var(--ink-soft);
+    margin-top: 6px; text-align: right;
+  }
+  .essay-meta.over-under { color: var(--terracotta); font-weight: 600; }
+
+  /* ---------- Score box ---------- */
+  .score-box {
+    display: none; margin-top: 34px;
+    background: linear-gradient(160deg, #10362b, #0c2a21);
+    color: #f4efe4;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .score-box p { margin: 6px 0; font-family: 'Inter', sans-serif; font-size: 14px; }
+  .score-box strong { color: var(--gold-soft); font-size: 17px; }
+
+  /* ---------- Footer bar ---------- */
+  .footer-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(244,239,228,0.96);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--line);
+    padding: 12px 16px;
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+  .footer-bar button {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-weight: 700; font-size: 13.5px;
+    border-radius: 999px; padding: 11px 22px;
+    border: none; cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.15s ease;
+  }
+  .footer-bar button:active { transform: scale(0.97); }
+  .btn-submit { background: var(--pine); color: #f4efe4; }
+  .btn-submit:hover { background: var(--pine-light); }
+  .btn-submit:disabled { background: #b7c4bd; cursor: not-allowed; }
+  .btn-email { background: var(--gold); color: #2b220f; }
+  .btn-email:hover { filter: brightness(1.05); }
+  .btn-email:disabled { background: #e3d9bd; color: #9c9377; cursor: not-allowed; }
+  .btn-secondary { background: #e5ddc9; color: #4b3f26; }
+  .btn-secondary:hover { background: #d9cfb3; }
+
+  #emailStatus {
+    position: fixed; bottom: 66px; left: 50%; transform: translateX(-50%);
+    z-index: 41; display: none;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+    background: #fffefb; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 16px; box-shadow: var(--shadow);
+  }
+
+  /* ---------- Modals ---------- */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 80;
+    background: rgba(12,26,20,0.55);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-box {
+    background: var(--paper-card);
+    border-radius: 12px; max-width: 440px; width: 100%;
+    padding: 26px 26px 22px 26px;
+    box-shadow: 0 24px 60px -18px rgba(0,0,0,0.45);
+    border-top: 4px solid var(--gold);
+  }
+  .modal-box h3 {
+    margin: 0 0 8px 0; font-family: 'Playfair Display', Georgia, serif;
+    color: var(--pine); font-size: 20px;
+  }
+  .modal-box p { font-size: 14px; color: var(--ink-soft); margin: 0 0 14px 0; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 18px; justify-content: flex-end; }
+  .modal-actions button {
+    font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13px;
+    border: none; border-radius: 999px; padding: 9px 18px; cursor: pointer;
+  }
+  .modal-list {
+    max-height: 160px; overflow-y: auto; font-family: 'Inter', sans-serif;
+    font-size: 13px; background: #fbf4e2; border-radius: 8px; padding: 10px 12px;
+    border: 1px solid var(--gold-soft); line-height: 1.9;
+  }
+
+  .copy-toast {
+    position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
+    background: var(--pine); color: #f4efe4; font-family: 'Inter', sans-serif;
+    font-size: 12.5px; padding: 9px 18px;
+    border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    z-index: 60;
+  }
+  .copy-toast.show { opacity: 0.95; }
+
+  /* ---------- Reflection (end-of-test feedback) ---------- */
+  .reflection-card {
+    background: linear-gradient(165deg, #fffdf8 0%, #fbf4e2 100%);
+    border: 1px solid var(--gold-soft);
+    border-top: 4px solid var(--gold);
+  }
+  .reflection-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px; color: var(--pine); margin-bottom: 14px;
+  }
+  .reflection-scale {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 16px 0;
+  }
+  .reflection-option {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 14px; border-radius: 12px;
+    border: 1.5px solid #ddd3bd; background: #fffefb;
+    cursor: pointer; min-width: 84px; text-align: center;
+    transition: all 0.15s ease;
+  }
+  .reflection-option:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .reflection-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .reflection-option .reflection-emoji { font-size: 30px; line-height: 1; }
+  .reflection-option .reflection-label {
+    font-family: 'Inter', sans-serif; font-size: 11.5px; color: var(--ink-soft); font-weight: 600;
+  }
+  .reflection-option.selected {
+    border-color: var(--gold); background: #fbf0d6;
+    box-shadow: 0 4px 14px -6px rgba(180,134,59,0.5);
+  }
+  .reflection-option.selected .reflection-label { color: var(--pine); }
+  .reflection-comment { min-height: 110px; }
+
+  @media (max-width: 600px) {
+    .top-bar h1 { font-size: 23px; }
+    .status-row { gap: 8px; }
+    .container { padding: 20px 12px 120px 12px; }
+    .modal-box { padding: 20px 18px; }
+  }
+
+  /* ---------- Audio player (limited plays) ---------- */
+  .audio-card { border-left: 4px solid var(--gold); background: #fbf4e2; }
+  .audio-title { font-family: 'Inter', sans-serif; font-weight: 700; color: var(--pine); font-size: 14px; margin-bottom: 10px; }
+  .audio-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .audio-btn {
+    font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13.5px;
+    background: var(--pine); color: #f4efe4; border: none; border-radius: 999px;
+    padding: 10px 20px; cursor: pointer; min-width: 160px;
+  }
+  .audio-btn:hover:not(:disabled) { background: var(--pine-light); }
+  .audio-btn:disabled { background: #b7c4bd; cursor: not-allowed; }
+  .audio-progress { flex: 1; min-width: 120px; height: 8px; background: #e3dcc9; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  .audio-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--pine-light)); }
+  .audio-time { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--ink-soft); min-width: 44px; text-align: right; }
+  .audio-plays { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; color: #7a4a2f; margin-top: 10px; }
+  .audio-plays.empty { color: var(--bad); }
+  select.inline-blank { max-width: 100%; }
+
+  .big-banner { margin: 54px 0 0 0; padding: 18px 22px; border-radius: 12px; background: linear-gradient(155deg, var(--pine) 0%, #0c2a21 100%); color: #f4efe4; box-shadow: var(--shadow); border-bottom: 3px solid var(--gold); }
+  .big-banner h2 { margin: 0 0 4px 0; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #f4efe4; }
+  .big-banner p { margin: 0; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--gold-soft); }
+  .big-banner + .part-header { margin-top: 22px; }
+  .name-box.error { border-left-color: var(--terracotta); box-shadow: 0 0 0 2px var(--bad-bg); }
+  .audio-time { min-width: 84px; }
+
+  /* ---------- Theme switch button ---------- */
+  .theme-switch { margin-top: 14px; position: relative; }
+  .theme-btn {
+    font-family: 'Inter', 'Segoe UI', sans-serif; font-size: 12.5px; font-weight: 600;
+    color: #f4efe4; background: rgba(244,239,228,0.12);
+    border: 1px solid rgba(244,239,228,0.45); border-radius: 999px;
+    padding: 6px 16px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .theme-btn:hover { background: rgba(244,239,228,0.24); }
+
+  /* ---------- Christmas theme (alternative) ---------- */
+  html.theme-xmas {
+    --ink: #1f2a24; --ink-soft: #56635b; --paper: #f8f3ee; --paper-card: #fffefc; --line: #e7d9d0;
+    --pine: #14532d; --pine-light: #1f7a47; --gold: #c9a13b; --gold-soft: #f1e2b0; --terracotta: #b3202a;
+    --ok: #1f7a47; --ok-bg: #e4f4ea; --bad: #b3202a; --bad-bg: #fde8e8;
+    --shadow: 0 10px 30px -14px rgba(125,17,25,0.32);
+    --xred: #b3202a; --xred-dark: #7d1119;
+  }
+  html.theme-xmas body {
+    background-image: radial-gradient(circle at 10% 6%, rgba(179,32,42,0.07), transparent 40%), radial-gradient(circle at 92% 94%, rgba(20,83,45,0.08), transparent 45%);
+  }
+  html.theme-xmas .top-bar { background: linear-gradient(155deg, #a31f2b 0%, #7d1119 60%, #5e0c14 100%); padding-bottom: 36px; }
+  html.theme-xmas .top-bar::before {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.9) 0 2px, transparent 3px), radial-gradient(circle, rgba(255,255,255,0.7) 0 1.5px, transparent 2.5px);
+    background-size: 120px 90px, 70px 60px; background-position: 0 0, 30px 25px; background-repeat: repeat;
+    animation: xSnow 14s linear infinite;
+  }
+  @keyframes xSnow { from { background-position: 0 0, 30px 25px; } to { background-position: 0 90px, 30px 85px; } }
+  @media (prefers-reduced-motion: reduce) { html.theme-xmas .top-bar::before { animation: none; } }
+  html.theme-xmas .top-bar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px;
+    background: repeating-linear-gradient(135deg, #fffdf8 0 8px, #b3202a 8px 16px);
+  }
+  html.theme-xmas .top-bar p { color: #fde9e6; }
+  html.theme-xmas .top-bar .eyebrow { color: #f6e3a8; }
+  html.theme-xmas .top-bar h1::before { content: "🎄 "; }
+  html.theme-xmas .top-bar h1::after { content: " 🎄"; }
+  html.theme-xmas .top-bar .divider-orn { background: linear-gradient(90deg, transparent, #f6e3a8, transparent); }
+  html.theme-xmas .status-bar { background: rgba(248,243,238,0.95); }
+  html.theme-xmas .status-chip.timer { background: #fdf2dc; }
+  html.theme-xmas .progress-track { background: #eadfd8; }
+  html.theme-xmas .progress-fill { background: linear-gradient(90deg, var(--xred), var(--pine-light)); }
+  html.theme-xmas .name-box { border-left-color: var(--xred); }
+  html.theme-xmas .name-box.error { border-left-color: var(--xred-dark); }
+  html.theme-xmas .name-box input:focus,
+  html.theme-xmas .text-input:focus,
+  html.theme-xmas .essay-area:focus { outline: 2px solid #f3c9c4; border-color: var(--xred); }
+  html.theme-xmas .part-header { border-bottom: 3px solid var(--xred); }
+  html.theme-xmas .part-header h2::before { content: "❄ "; color: var(--xred); }
+  html.theme-xmas .q-num { background: var(--xred); }
+  html.theme-xmas .card:hover { border-color: #d9b9b0; }
+  html.theme-xmas .option-label:hover { border-color: var(--xred); background: #fdf3f1; }
+  html.theme-xmas .option-label input { accent-color: var(--xred); }
+  html.theme-xmas .inline-blank { border-bottom-color: var(--xred); background: #fdf3f1; }
+  html.theme-xmas .inline-blank:focus { border-bottom-color: var(--pine); background: #fff6f4; }
+  html.theme-xmas .note-box { background: #fdf3e4; border-color: #f1d9a8; border-left-color: var(--xred); }
+  html.theme-xmas .audio-card { background: #f1f8f3; border-left-color: var(--pine-light); }
+  html.theme-xmas .audio-btn { background: var(--xred); }
+  html.theme-xmas .audio-btn:hover:not(:disabled) { background: var(--xred-dark); }
+  html.theme-xmas .audio-btn:disabled { background: #c9b4b0; }
+  html.theme-xmas .audio-progress-fill { background: linear-gradient(90deg, var(--xred), var(--pine-light)); }
+  html.theme-xmas .big-banner { background: linear-gradient(155deg, #14532d 0%, #0d3a20 100%); border-bottom-color: var(--xred); }
+  html.theme-xmas .score-box { background: linear-gradient(160deg, #14532d, #0d3a20); }
+  html.theme-xmas .footer-bar { background: rgba(248,243,238,0.96); border-top: 3px solid var(--xred); }
+  html.theme-xmas .btn-submit { background: var(--xred); }
+  html.theme-xmas .btn-submit:hover { background: var(--xred-dark); }
+  html.theme-xmas .btn-submit:disabled { background: #c9b4b0; }
+  html.theme-xmas .modal-box { border-top-color: var(--xred); }
+  html.theme-xmas .reflection-card { background: linear-gradient(165deg, #fffefc 0%, #fdf0ee 100%); border-top-color: var(--xred); }
+  html.theme-xmas .reflection-option:hover { border-color: var(--xred); }
+  html.theme-xmas .reflection-option.selected { border-color: var(--xred); background: #fde8e4; box-shadow: 0 4px 14px -6px rgba(179,32,42,0.5); }
+  html.theme-xmas .copy-toast { background: var(--xred); }
+
+</style>
+<script>(function(){try{if(localStorage.getItem('ancTheme_ktThang11')==='xmas')document.documentElement.classList.add('theme-xmas');}catch(e){}})();</script>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <p class="eyebrow">Anh Chuyên &middot; Kiểm tra cuối tháng 11</p>
+  <h1>Advanced English Proficiency Test</h1>
+  <p>Anh Chuyên 1 &middot; Tổng điểm: 110 (+10 bonus) &middot; Thời gian làm bài: 90 phút</p>
+  <div class="divider-orn"></div>
+  <div class="theme-switch"><button type="button" id="themeBtn" class="theme-btn" aria-pressed="false">🎄 Giao diện Giáng sinh</button></div>
+</div>
+
+<div class="status-bar">
+  <div class="status-row">
+    <div class="nav-links" id="navLinks"></div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <span class="status-chip timer" id="timerChip">90:00</span>
+      <span class="status-chip elapsed" id="elapsedChip">Đã làm: 00:00</span>
+      <span class="status-chip switches" id="switchChip">Rời khỏi trang: 0 lần</span>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 câu đã trả lời</div>
+</div>
+
+<div class="container">
+
+  <div class="name-box">
+    <label for="studentName">Họ và tên học sinh (bắt buộc)</label>
+    <input type="text" id="studentName" class="text-input" placeholder="Nhập họ tên đầy đủ" style="margin-top:0;">
+    <div class="sub-instructions" style="margin:8px 0 0 0;">Bài làm được tự động lưu trên trình duyệt, các em lỡ tay tắt tab sẽ không bị mất đáp án đã nhập nha hihi. Em cần nhập họ tên trước khi nộp. Khi bấm <strong>Nộp bài</strong>, bài làm được nộp và gửi thẳng đến email của giáo viên, không cần bấm thêm nút nào khác nha.</div>
+  </div>
+
+  <div id="examArea"></div>
+
+  <div class="score-box" id="scoreBox"></div>
+
+</div>
+
+<div class="footer-bar">
+  <button class="btn-submit" id="submitBtn">Nộp bài &amp; gửi cho giáo viên</button>
+  <button class="btn-email" id="retryBtn" style="display:none;">Gửi lại bài cho giáo viên</button>
+  <button class="btn-email" id="downloadBtn" style="display:none;">Tải bài làm về máy</button>
+</div>
+<div id="emailStatus"></div>
+
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal-box">
+    <h3 id="confirmTitle">Bạn còn câu chưa trả lời</h3>
+    <p id="confirmText">Danh sách các câu chưa trả lời:</p>
+    <div class="modal-list" id="unansweredList"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="backToExam">Quay lại làm bài</button>
+      <button class="btn-submit" id="confirmSubmitAnyway">Vẫn nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<div class="copy-toast" id="copyToast">Chức năng sao chép đã được tắt trong khi làm bài</div>
+
+<script id="examDataJson" type="application/json">{"examTitle": "ADVANCED ENGLISH PROFICIENCY TEST", "timeAllowed": 90, "parts": [{"id": "A", "label": "PART A: LISTENING (17 points)", "pending": false, "banner": "<h2>PHẦN I: ĐỀ THI CHÍNH THỨC (110 điểm)<\/h2><p>Gồm 4 phần A, B, C, D. Các em làm lần lượt từ trên xuống nha.<\/p>", "blocks": [{"type": "note", "html": "🎧 <strong>Lưu ý:<\/strong> Mỗi đoạn ghi âm được phát <strong>tối đa 2 lần<\/strong>. Các em được bấm <strong>tạm dừng<\/strong> và nghe tiếp (không bị trừ lượt), nhưng <strong>không thể tua<\/strong> đoạn ghi âm. Lượt nghe được tính ngay khi em bấm nghe từ đầu. Hãy kiểm tra tai nghe / âm lượng trước khi bắt đầu nha."}, {"type": "subheader", "title": "A.I - Multiple Choice (7 points)", "instructions": "You will hear two students, Liz and Scott, discussing a presentation on Stone Point, a historical site in New Zealand. For Questions 1 to 7, choose the best answer (A, B, C, or D)."}, {"type": "audio", "id": "track1", "title": "Audio Track 1 - Stone Point presentation (Questions 1-7)", "src": "https://uonaacwmwvobj.vcdn.cloud/PRIVATE/MEDIA/TRIE6_L2_P3.mp3", "maxPlays": 2}, {"type": "mc", "num": "1", "text": "What do Scott and Liz reveal about the geography of Stone Point?", "options": ["It is the only volcanic formation overlooking the local harbour.", "Its volcano stopped erupting long before humans arrived in the region.", "Its volcanic activity forced early settlers to move closer to the coast.", "Its steep coastal cliffs prevented early vessels from landing safely."], "answer": 1, "auto": true}, {"type": "mc", "num": "2", "text": "Why does Liz believe their tutor assigned them Stone Point as a presentation topic?", "options": ["Because it provided an ideal sheltered spot for European village construction.", "Because it remained free from conflict between Maori and European settlers.", "Because successive groups relied on it for military offence and defence over a long period.", "Because it was the first permanent settlement established near the harbour."], "answer": 2, "auto": true}, {"type": "mc", "num": "3", "text": "According to the discussion, what did the early Maori discover only after they had already settled at Stone Point?", "options": ["The abundance of fish in the surrounding waters.", "The suitability of the ground for agriculture.", "The strategic advantage of its elevated position.", "The cultural value of the site as a treasured place."], "answer": 1, "auto": true}, {"type": "mc", "num": "4", "text": "How does Scott react to Liz's suggestion about excluding most Maori terms from their talk?", "options": ["He insists on translating every term so international students can learn them.", "He agrees reluctantly after considering the time constraints of the presentation.", "He doubts whether overseas classmates would find indigenous vocabulary engaging.", "He argues that avoiding Maori terms will weaken the cultural part of the topic."], "answer": 1, "auto": true}, {"type": "mc", "num": "5", "text": "On what condition is Scott willing to focus on the prisoners who worked at the fort?", "options": ["If Liz agrees to include a short overview of the military machinery as well.", "If they can verify how long the underground tunnels took to complete.", "If they manage to locate personal records written by people who experienced it.", "If they have enough remaining time after covering the World Wars."], "answer": 2, "auto": true}, {"type": "mc", "num": "6", "text": "Why does Liz decide to contact the Department of Conservation regarding the 1930s-40s section?", "options": ["To obtain official maps showing the exact boundary of the historic fort.", "To request permission to record footage and enter restricted underground areas.", "To confirm the dates when the visible buildings were originally constructed.", "To borrow archive drawings of ships approaching the harbour."], "answer": 1, "auto": true}, {"type": "mc", "num": "7", "text": "Which task does Scott agree to take responsibility for at the end of the conversation?", "options": ["Finding out where the modern public park actually ends.", "Interviewing a conservation official about recent restoration projects.", "Researching upcoming development proposals to conclude their talk.", "Checking whether visitors are currently allowed to walk down to the beach."], "answer": 0, "auto": true}, {"type": "subheader", "title": "A.II - Sentence Completion (10 points)", "instructions": "You will hear a lecture about a plant called Jatropha used as a biofuel. For Questions 8 to 17, complete the sentences below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer."}, {"type": "audio", "id": "track2", "title": "Audio Track 2 - Jatropha biofuel lecture (Questions 8-17)", "src": "https://uonaacwmwvobj.vcdn.cloud/PRIVATE/MEDIA/TRIE6_L2_P4.mp3", "maxPlays": 2}, {"type": "clozePassage", "html": "• In India, Jatropha has demonstrated its ability to grow in infertile ground next to {{8}} between Mumbai and Delhi.<br><br>• The plant can survive without any rainfall for as long as {{9}}.<br><br>• Once processed, Jatropha seeds produce up to {{10}} as much oil as soybean does.<br><br>• Leftover material from seed extraction is converted into {{11}} to generate power for nearby households.<br><br>• Across parts of Africa, fuel from the plant powers water pumps and helps keep {{12}} cold.<br><br>• European firms argue that cultivating Jatropha can fight poverty by establishing a lasting {{13}}.<br><br>• The diesel engine was originally designed to run on biofuels including ethanol and {{14}}.<br><br>• Because certain varieties have poisonous seeds, the plant has been prohibited in {{15}}.<br><br>• Critics warn that financial profits encourage farmers to cultivate biofuels instead of {{16}}.<br><br>• Opponents also challenge the claim that biofuels represent a {{17}} energy source.", "blanks": [{"num": "8", "kind": "text", "auto": true, "answers": ["train tracks", "train track"]}, {"num": "9", "kind": "text", "auto": true, "answers": ["three years", "3 years"]}, {"num": "10", "kind": "text", "auto": true, "answers": ["four times", "4 times"]}, {"num": "11", "kind": "text", "auto": true, "answers": ["biomass"]}, {"num": "12", "kind": "text", "auto": true, "answers": ["medicines", "medicine"]}, {"num": "13", "kind": "text", "auto": true, "answers": ["local industry"]}, {"num": "14", "kind": "text", "auto": true, "answers": ["peanut oil"]}, {"num": "15", "kind": "text", "auto": true, "answers": ["Western Australia"]}, {"num": "16", "kind": "text", "auto": true, "answers": ["food crops", "food crop"]}, {"num": "17", "kind": "text", "auto": true, "answers": ["carbon-neutral", "carbon neutral"]}]}]}, {"id": "B", "label": "PART B: LANGUAGE USE (50 points)", "pending": false, "blocks": [{"type": "subheader", "title": "B.I - Multiple Choice (25 points)", "instructions": "For Questions 1 to 25, choose the word or phrase (A, B, C, or D) that best completes each sentence."}, {"type": "mc", "num": "1", "text": "At the far end of the valley ________ that once supplied water to the entire district.", "options": ["does a stone aqueduct stand", "stands a stone aqueduct", "a stone aqueduct does stand", "it stands a stone aqueduct"], "answer": 1, "auto": true}, {"type": "mc", "num": "2", "text": "________ he may be, the veteran captain refused to set sail in such dense fog.", "options": ["An experienced sailor as", "Experienced sailor though", "Though experienced a sailor", "As experienced sailor"], "answer": 1, "auto": true}, {"type": "mc", "num": "3", "text": "The independent panel recommended that every municipal hospital ________ its backup generators twice a month.", "options": ["tests", "tested", "test", "would test"], "answer": 2, "auto": true}, {"type": "mc", "num": "4", "text": "You ________ a hard copy of the architectural blueprint; the committee had already agreed to review it digitally.", "options": ["mustn't have printed", "couldn't have printed", "needn't have printed", "wouldn't have printed"], "answer": 2, "auto": true}, {"type": "mc", "num": "5", "text": "The courier must have delivered the sealed parcel before noon yesterday, ________?", "options": ["mustn't he", "hasn't he", "didn't he", "wasn't he"], "answer": 2, "auto": true}, {"type": "mc", "num": "6", "text": "Hardly any of the delegates were familiar with the revised tariff schedule, ________?", "options": ["were they", "weren't they", "did they", "didn't they"], "answer": 0, "auto": true}, {"type": "mc", "num": "7", "text": "________ the municipal archive never digitized the land deeds from the 1920s?", "options": ["Why didn't", "How come", "For what reason did", "What made"], "answer": 1, "auto": true}, {"type": "mc", "num": "8", "text": "Of the two bridge designs reviewed by the engineers, ________ proved easier to maintain in winter.", "options": ["the simpler one", "simpler one", "the simplest one", "a simpler one"], "answer": 0, "auto": true}, {"type": "mc", "num": "9", "text": "The fuel efficiency of the hybrid ferry is markedly superior ________ operating on the northern route.", "options": ["than that of the vessels", "to that of the vessels", "to the vessels", "than the vessels"], "answer": 1, "auto": true}, {"type": "mc", "num": "10", "text": "During the excavation, archaeologists uncovered ________ concealed beneath the cellar floorboards.", "options": ["an intricate brass seventeenth-century Venetian compass", "a seventeenth-century intricate Venetian brass compass", "an intricate seventeenth-century Venetian brass compass", "a Venetian intricate seventeenth-century brass compass"], "answer": 2, "auto": true}, {"type": "mc", "num": "11", "text": "________, the expedition leaders decided to postpone the ascent until dawn.", "options": ["Because of there was no reliable weather forecast", "There being no reliable weather forecast", "Having been no reliable weather forecast", "It being no reliable weather forecast"], "answer": 1, "auto": true}, {"type": "mc", "num": "12", "text": "The museum acquired fourteen maritime charts, ________ were drawn by Dutch cartographers in the 1690s.", "options": ["most of them", "most of whom", "the majority of which", "the majority of that"], "answer": 2, "auto": true}, {"type": "mc", "num": "13", "text": "The botanist labelled every glass vial twice ________ the ink fade under direct sunlight.", "options": ["lest", "unless", "in case", "so that"], "answer": 0, "auto": true}, {"type": "mc", "num": "14", "text": "Companies that openly ________ environmental discharge standards risk losing their operating licences.", "options": ["flaunt", "flout", "flourish", "flounder"], "answer": 1, "auto": true}, {"type": "mc", "num": "15", "text": "To ensure a fair verdict, both sides agreed to appoint a ________ arbitrator with no financial ties to either firm.", "options": ["uninterested", "disinterested", "indifferent", "apathetic"], "answer": 1, "auto": true}, {"type": "mc", "num": "16", "text": "Critics condemned the former board's ________ spending on luxury retreats while core laboratories lacked basic equipment.", "options": ["prolific", "proficient", "profligate", "prominent"], "answer": 2, "auto": true}, {"type": "mc", "num": "17", "text": "The site manager promised to ________ residents of any changes to the demolition schedule at least forty-eight hours in advance.", "options": ["appraise", "apprise", "praise", "comprise"], "answer": 1, "auto": true}, {"type": "mc", "num": "18", "text": "By routing rainwater through porous limestone beds, the architect devised an ________ cooling system that requires no electricity.", "options": ["ingenuous", "ingenious", "indigenous", "indigent"], "answer": 1, "auto": true}, {"type": "mc", "num": "19", "text": "The research team proceeded ________ that the soil samples had remained uncontaminated during transit.", "options": ["on the premise", "at the expense", "in the aftermath", "by the token"], "answer": 0, "auto": true}, {"type": "mc", "num": "20", "text": "Having suffered severe losses during the previous downturn, conservative lenders remain ________ backing unproven ventures.", "options": ["adverse to", "averse to", "opposed at", "reluctant of"], "answer": 1, "auto": true}, {"type": "mc", "num": "21", "text": "Because of her decades of fieldwork in coastal hydrology, Dr. Evans's warnings ________ with the planning board.", "options": ["carry significant weight", "hold considerable mass", "bear heavy volume", "bring substantial force"], "answer": 0, "auto": true}, {"type": "mc", "num": "22", "text": "The two neighbouring municipalities have been ________ for months over who should fund repairs to the shared bridge.", "options": ["at loggerheads", "in the black", "on the wane", "out of the blue"], "answer": 0, "auto": true}, {"type": "mc", "num": "23", "text": "After three consecutive years of missed recycling targets, the company's latest environmental pledge began to ________.", "options": ["turn on the waterworks", "ring hollow", "do the trick", "ring a bell"], "answer": 1, "auto": true}, {"type": "mc", "num": "24", "text": "Although the initial figures looked promising, a closer audit revealed a minor ________ between the warehouse inventory and the sales ledger.", "options": ["discrepancy", "complacency", "redundancy", "contingency"], "answer": 0, "auto": true}, {"type": "mc", "num": "25", "text": "When the power failed ten minutes before the live broadcast, the stage director managed to ________ and switch smoothly to the backup generator.", "options": ["pull the wool over his eyes", "keep his wits about him", "put the cart before the horse", "burn the midnight oil"], "answer": 1, "auto": true}, {"type": "subheader", "title": "B.II - Trios (5 points)", "instructions": "For Questions 26 to 30, think of ONE word only which can be used appropriately in all three sentences."}, {"type": "text", "num": "26", "text": "&bull; Antique porcelain from the Ming period can still __________ exceptionally high sums at international auctions.<br>&bull; From its cliffside position, the lighthouse used to __________ an uninterrupted view of the shipping lanes.<br>&bull; Only a captain who treats every crew member fairly can __________ genuine respect during a crisis.", "auto": true, "answers": ["command"]}, {"type": "text", "num": "27", "text": "&bull; Despite intense questioning from the opposing counsel, the witness calmly stood her __________.<br>&bull; After weeks of deadlock, the union and management finally found some common __________ on overtime pay.<br>&bull; Contractors are scheduled to break __________ on the new community sports centre next April.", "auto": true, "answers": ["ground"]}, {"type": "text", "num": "28", "text": "&bull; As the __________ surviving relative, Daniel inherited the family bookshop along with its debts.<br>&bull; The coastal restaurant is famous for grilling fresh Dover __________ with lemon and herbs.<br>&bull; After walking across the gravel quarry, she noticed a deep crack running across the __________ of her left boot.", "auto": true, "answers": ["sole"]}, {"type": "text", "num": "29", "text": "&bull; Planners must __________ a careful balance between preserving historic facades and modernizing public transit.<br>&bull; It suddenly began to __________ me as odd that nobody had mentioned the missing key.<br>&bull; Factory workers voted to go on __________ after talks over safety regulations broke down.", "auto": true, "answers": ["strike"]}, {"type": "text", "num": "30", "text": "&bull; The documentary aims to __________ attention to the rapid shrinkage of mountain glaciers.<br>&bull; With both teams scoring twice in the final ten minutes, the championship match ended in a __________.<br>&bull; As the winter evening began to __________ in, shopkeepers switched on the lanterns along the lane.", "auto": true, "answers": ["draw"]}, {"type": "subheader", "title": "B.III - Pronunciation (5 points)", "instructions": "For Questions 31 to 33, choose the word whose underlined part differs from the other three in pronunciation. For Questions 34 to 35, choose the word that differs from the other three in the position of primary stress."}, {"type": "mc", "num": "31", "text": "Choose the word whose underlined part is pronounced differently from that of the others.", "options": ["<u>ch<\/u>arisma", "<u>ch<\/u>aos", "<u>ch<\/u>ivalrous", "<u>ch<\/u>ronic"], "answer": 2, "auto": true}, {"type": "mc", "num": "32", "text": "Choose the word whose underlined part is pronounced differently from that of the others.", "options": ["<u>ea<\/u>rnest", "d<u>ea<\/u>rth", "reh<u>ea<\/u>rse", "h<u>ea<\/u>rt"], "answer": 3, "auto": true}, {"type": "mc", "num": "33", "text": "Choose the word whose underlined part is pronounced differently from that of the others.", "options": ["prepo<u>s<\/u>terous", "<u>s<\/u>usceptible", "re<u>s<\/u>ign", "di<u>s<\/u>creet"], "answer": 2, "auto": true}, {"type": "mc", "num": "34", "text": "Choose the word whose main stress is placed differently from that of the others.", "options": ["inquisitive", "ubiquitous", "unscrupulous", "adversary"], "answer": 3, "auto": true}, {"type": "mc", "num": "35", "text": "Choose the word whose main stress is placed differently from that of the others.", "options": ["corroborate", "perfunctory", "indispensable", "fortuitous"], "answer": 2, "auto": true}, {"type": "subheader", "title": "B.IV - Word Formation (10 points)", "instructions": "Part 1 (Questions 36 to 40): Use the word given in capitals at the end of each sentence to form a word that fits in the space."}, {"type": "text", "num": "36", "text": "The memoir was praised for offering an __________ account of rural life, free from sentimental exaggeration. <b>(ADULTERATE)<\/b>", "auto": true, "answers": ["unadulterated"]}, {"type": "text", "num": "37", "text": "Once celebrated as a brilliant financier, he fell from public acclaim into lasting __________ after the accounting fraud came to light. <b>(FAMOUS)<\/b>", "auto": true, "answers": ["infamy"]}, {"type": "text", "num": "38", "text": "Engineers warned that the bridge had been opened __________ before the concrete supports had fully cured. <b>(MATURITY)<\/b>", "auto": true, "answers": ["prematurely"]}, {"type": "text", "num": "39", "text": "Cutting funding for preventive healthcare to balance a single year's budget proved to be a deeply __________ policy. <b>(GUIDE)<\/b>", "auto": true, "answers": ["misguided"]}, {"type": "text", "num": "40", "text": "The consumer watchdog fined the travel agency for the deliberate __________ of hotel facilities in its online brochure. <b>(REPRESENT)<\/b>", "auto": true, "answers": ["misrepresentation"]}, {"type": "subheader", "title": "Questions 41 to 45", "instructions": "Read the passage below. Choose FIVE words from the seven given in the box and put each in its correct form to fill in the numbered blanks. There are TWO extra words that you do not need to use."}, {"type": "note", "html": "<strong>Word box:<\/strong> AVOID &nbsp;&bull;&nbsp; DISRUPT &nbsp;&bull;&nbsp; EMPLOY &nbsp;&bull;&nbsp; HYDRATE &nbsp;&bull;&nbsp; INHABIT &nbsp;&bull;&nbsp; PERCEIVE &nbsp;&bull;&nbsp; SUSTAIN"}, {"type": "clozePassage", "html": "<strong>Coastal Towns and Rising Seas<\/strong><br><br>For decades, low-lying coastal settlements have relied on concrete seawalls to hold back winter storms. However, marine geologists now warn that rising tide levels could make several exposed stretches of shoreline completely {{41}} for future generations. While residents once viewed flooding as a rare seasonal nuisance, severe erosion has gradually shifted a long-standing public {{42}} of coastal risk. Whenever storm surges wash out coastal highways, local businesses face numerous {{43}} to freight deliveries and commuter travel. Urban planners acknowledge that some degree of shoreline retreat is now {{44}}, yet they insist that timely investment can still protect historic town centres. By restoring tidal salt marshes alongside reinforced embankments, authorities hope to build a more {{45}} defence system that adapts naturally to changing sea levels.", "blanks": [{"num": "41", "kind": "text", "auto": true, "answers": ["uninhabitable"]}, {"num": "42", "kind": "text", "auto": true, "answers": ["perception"]}, {"num": "43", "kind": "text", "auto": true, "answers": ["disruptions"]}, {"num": "44", "kind": "text", "auto": true, "answers": ["unavoidable"]}, {"num": "45", "kind": "text", "auto": true, "answers": ["sustainable"]}]}, {"type": "subheader", "title": "B.V - Phrasal Verbs (5 points)", "instructions": "For Questions 46 to 50, choose a verb from Column A and a particle from Column B to form a phrasal verb that fits each sentence. Put each verb in the correct form. Use each item in each column AT MOST ONCE."}, {"type": "note", "html": "<strong>Column A (verbs):<\/strong> come &nbsp;&bull;&nbsp; ease &nbsp;&bull;&nbsp; live &nbsp;&bull;&nbsp; set &nbsp;&bull;&nbsp; turn &nbsp;&bull;&nbsp; wrestle<br><strong>Column B (particles):<\/strong> about &nbsp;&bull;&nbsp; in for &nbsp;&bull;&nbsp; off &nbsp;&bull;&nbsp; out of &nbsp;&bull;&nbsp; up to &nbsp;&bull;&nbsp; with"}, {"type": "text", "num": "46", "text": "Last month, the transport ministry __________ severe criticism from commuters after cancelling three morning express trains.", "auto": true, "answers": ["came in for"]}, {"type": "text", "num": "47", "text": "Before the rescue team could launch the inflatable boat, they had to wait until the gale-force winds had __________.", "auto": true, "answers": ["eased off"]}, {"type": "text", "num": "48", "text": "Despite months of promotional hype, the newly launched fitness watch has never quite __________ consumers' expectations.", "auto": true, "answers": ["lived up to"]}, {"type": "text", "num": "49", "text": "As soon as the municipal grant was approved, volunteers __________ clearing debris from the abandoned canal.", "auto": true, "answers": ["set about"]}, {"type": "text", "num": "50", "text": "For the past two semesters, the linguistics department has been __________ the question of how to assess oral fluency fairly.", "auto": true, "answers": ["wrestling with"]}]}, {"id": "C", "label": "PART C: READING (23 points)", "pending": false, "blocks": [{"type": "subheader", "title": "C.I - Open Cloze (8 points)", "instructions": "For Questions 51 to 58, read the text below and think of the word which best fits each gap. Use only ONE word in each gap."}, {"type": "clozePassage", "html": "<strong>Why Roman Concrete Endures<\/strong><br><br>Modern Portland cement structures exposed to seawater often crack within a few decades, whereas ancient Roman harbours have withstood crashing waves for two millennia {{51}} virtue of an unusual chemical recipe. For years, engineers were at a {{52}} to explain how maritime piers built without steel reinforcement could remain intact for so long. Only after analysing core samples in 2023 {{53}} materials scientists uncover a vital clue hidden inside microscopic white mineral grains embedded in the mortar.<br><br>Previously dismissed as evidence of sloppy mixing, these tiny lime fragments turn {{54}} to perform a remarkable self-healing function. In conventional concrete, saltwater intrusion quickly gives {{55}} to widespread corrosion inside the steel frame. In Roman mortar, however, incoming moisture dissolves the calcium inside the lime grains, {{56}} then recrystallizes to seal the fracture automatically.<br><br>Today, researchers are testing similar hot-mixed formulas with a {{57}} to cutting carbon emissions from global cement manufacturing. {{58}} or not Roman-inspired blends can fully replace standard materials on a commercial scale remains to be seen, yet this rediscovery has already reshaped how architects approach durability.", "blanks": [{"num": "51", "kind": "text", "auto": true, "answers": ["by"]}, {"num": "52", "kind": "text", "auto": true, "answers": ["loss"]}, {"num": "53", "kind": "text", "auto": true, "answers": ["did"]}, {"num": "54", "kind": "text", "auto": true, "answers": ["out"]}, {"num": "55", "kind": "text", "auto": true, "answers": ["rise"]}, {"num": "56", "kind": "text", "auto": true, "answers": ["which"]}, {"num": "57", "kind": "text", "auto": true, "answers": ["view"]}, {"num": "58", "kind": "text", "auto": true, "answers": ["whether"]}]}, {"type": "subheader", "title": "C.II - Reading Comprehension (5 points)", "instructions": "Read the following passage and choose the correct answer (A, B, C, or D) for Questions 59 to 63."}, {"type": "passage", "html": "<strong>How City Noise Is Rewriting Birdsong<\/strong><br><br>Long before commuters crowd onto morning trains, songbirds across major metropolitan areas have already adjusted their daily routines. In quiet woodland habitats, species such as the European robin and the great tit sing across a wide range of pitches to defend territory and attract mates. Inside dense cities, however, that acoustic landscape is dominated by a constant low-frequency rumble from engines, ventilation units, and rail lines. Because low-pitched sounds travel poorly through traffic noise, urban birds face a practical communication problem: their traditional calls are easily drowned out before reaching a rival or a potential partner.<br><br>Over the past two decades, bioacoustics researchers have documented striking vocal adjustments among city-dwelling populations. In numerous European and North American cities, urban great tits sing at noticeably higher minimum frequencies than members of the same species living in nearby forests. Some populations have also shortened their phrases and accelerated their tempo, allowing brief bursts of song to slip through momentary lulls in road traffic. During the sudden drop in vehicle movement in early 2020, ornithologists in San Francisco observed white-crowned sparrows quickly lowering their pitch and singing more softly, demonstrating that at least part of this shift reflects real-time behavioural flexibility rather than permanent genetic change.<br><br>Yet adapting to urban din carries hidden costs that are easy to overlook. Higher-pitched melodies may travel further above street noise, but female birds in several controlled studies still preferred the deeper, richer notes associated with healthier, larger males. Moreover, raising vocal volume demands additional energy and draws the attention of urban predators such as domestic cats and crows. Shifting singing hours to the quiet period before dawn offers another <strong>workaround<\/strong>, though waking earlier reduces rest and may leave birds more vulnerable to cold overnight temperatures.<br><br>Whether these vocal compromises threaten the long-term survival of urban bird populations remains an open question. For generalist species capable of learning new songs throughout life, cities still provide abundant food scraps, warmer microclimates, and shelter from rural hawks. Specialists with rigid, innate songs, by contrast, frequently vanish from noisy districts altogether, leaving behind a narrower community of adaptable survivors. Urban planners who install acoustic barriers or expand planted buffer zones rarely design them with wildlife in mind, yet reducing ambient traffic noise may prove just as important for urban biodiversity as planting trees."}, {"type": "mc", "num": "59", "text": "According to the first paragraph, why do traditional birdsongs struggle to function effectively in cities?", "options": ["Urban birds have lost the physical ability to produce varied pitches.", "Low-pitched urban machinery masks calls made in a similar frequency range.", "Morning rail lines force songbirds to abandon their nesting territories.", "City habitats lack the open space needed for sound waves to travel."], "answer": 1, "auto": true}, {"type": "mc", "num": "60", "text": "What did the 2020 observations of white-crowned sparrows in San Francisco primarily demonstrate?", "options": ["Urban birds cannot return to normal vocal patterns once traffic decreases.", "Song modifications in cities are not solely the result of irreversible evolutionary changes.", "White-crowned sparrows adapt more slowly to noise than European great tits.", "Quieter streets caused urban sparrows to shorten the duration of their morning songs."], "answer": 1, "auto": true}, {"type": "mc", "num": "61", "text": "The word \"<b>workaround<\/b>\" in paragraph 3 is closest in meaning to ________.", "options": ["an alternative way of overcoming a problem", "a permanent change in habitat", "a deliberate attempt to avoid predators", "a gradual loss of vocal strength"], "answer": 0, "auto": true}, {"type": "mc", "num": "62", "text": "Which of the following is mentioned in paragraph 3 as a drawback of singing at higher pitches in cities?", "options": ["It makes birds wake up too early during cold nights.", "It prevents urban birds from locating sufficient food sources.", "It may reduce a male bird's appeal to potential mates.", "It causes conflicts between different songbird species."], "answer": 2, "auto": true}, {"type": "mc", "num": "63", "text": "Which of the following statements is supported by the final paragraph?", "options": ["Noise reduction measures should replace tree-planting schemes in city budgets.", "Bird species unable to alter their inherited songs tend to disappear from noisy urban zones.", "Urban planners currently prioritize birdsong conservation when designing road barriers.", "Generalist species struggle to survive in cities because of rural predators."], "answer": 1, "auto": true}, {"type": "subheader", "title": "C.III - Multiple-choice Cloze (10 points)", "instructions": "For Questions 64 to 73, read the text below and decide which answer (A, B, C, or D) best fits each gap."}, {"type": "clozePassage", "html": "<strong>The Fragility of Digital Archives<\/strong><br><br>Many people assume that storing photographs, letters, and public records on electronic servers guarantees their survival forever. In reality, archivists warn that our current era is {{64}} to a form of historical amnesia far more severe than anything caused by paper decay. While medieval parchment can remain legible for centuries if kept dry, digital files {{65}} a complex chain of hardware, operating systems, and software formats just to be opened.<br><br>When storage media become obsolete, vast quantities of information can be rendered inaccessible almost overnight. Floppy disks from the 1990s, for example, rarely match the ports of modern laptops, and magnetic tape gradually deteriorates even when locked in climate-controlled vaults. {{66}} the technical hurdles, institutions also grapple {{67}} the sheer volume of material produced every day. Choosing what deserves long-term preservation has become a daunting task, as no library possesses the budget to store every webpage, message, or video clip in {{68}}.<br><br>To prevent vital cultural records from vanishing, national archives now {{69}} out periodic migration projects, transferring older files onto current formats before legacy systems disappear altogether. This painstaking process demands constant vigilance and stable funding, {{70}} it rarely attracts the public attention enjoyed by museum exhibitions. Indeed, warnings from preservation specialists often {{71}} on deaf ears until a major institution loses decades of research data.<br><br>Securing our collective memory will require governments and technology firms to {{72}} to shared, open-source standards rather than proprietary formats that lock users in. In the long {{73}}, treating digital preservation as routine public infrastructure is the only way to ensure future historians can still read the story of the twenty-first century.", "blanks": [{"num": "64", "kind": "mc", "auto": true, "options": ["prone", "immune", "indebted", "accustomed"], "answer": 0}, {"num": "65", "kind": "mc", "auto": true, "options": ["rely on", "draw on", "border on", "centre on"], "answer": 0}, {"num": "66", "kind": "mc", "auto": true, "options": ["Irrespective of", "Over and above", "On account of", "In light of"], "answer": 1}, {"num": "67", "kind": "mc", "auto": true, "options": ["against", "over", "with", "for"], "answer": 2}, {"num": "68", "kind": "mc", "auto": true, "options": ["reality", "presence", "existence", "survival"], "answer": 2}, {"num": "69", "kind": "mc", "auto": true, "options": ["carry", "bring", "make", "turn"], "answer": 0}, {"num": "70", "kind": "mc", "auto": true, "options": ["unless", "inasmuch as", "albeit", "yet"], "answer": 3}, {"num": "71", "kind": "mc", "auto": true, "options": ["drop", "land", "fall", "rest"], "answer": 2}, {"num": "72", "kind": "mc", "auto": true, "options": ["adhere", "abide", "comply", "observe"], "answer": 0}, {"num": "73", "kind": "mc", "auto": true, "options": ["course", "span", "run", "stretch"], "answer": 2}]}]}, {"id": "D", "label": "PART D: WRITING (20 points)", "pending": false, "blocks": [{"type": "subheader", "title": "D.I - Key Word Transformation (10 points)", "instructions": "For Questions 74 to 83, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do NOT change the word given. You must use between THREE and EIGHT words, including the word given."}, {"type": "text", "num": "74", "text": "The sudden announcement of the factory closure completely shocked all the shift supervisors. <b>(ABACK)<\/b><br>All the shift supervisors __________ the sudden announcement of the factory closure.", "auto": true, "answers": ["were completely taken aback by", "were taken completely aback by"]}, {"type": "text", "num": "75", "text": "Were you worried at all about moving your studio to the industrial district? <b>(MISGIVINGS)<\/b><br>Did you __________ your studio to the industrial district?", "auto": true, "answers": ["have any misgivings about moving", "harbour any misgivings about moving", "harbor any misgivings about moving"]}, {"type": "text", "num": "76", "text": "I hope you won't feel offended by my blunt remarks about the budget. <b>(AMISS)<\/b><br>I hope you won't __________ about the budget.", "auto": true, "answers": ["take my blunt remarks amiss", "take amiss my blunt remarks"]}, {"type": "text", "num": "77", "text": "The newly renovated train station looks remarkably similar to the original 1910 structure. <b>(RESEMBLANCE)<\/b><br>The newly renovated train station __________ the original 1910 structure.", "auto": true, "answers": ["bears a remarkable resemblance to", "bears a striking resemblance to", "has a remarkable resemblance to", "has a striking resemblance to"]}, {"type": "text", "num": "78", "text": "The interviewer asked an unexpected question that forced the minister into an awkward position. <b>(SPOT)<\/b><br>The interviewer __________ by asking an unexpected question.", "auto": true, "answers": ["put the minister on the spot"]}, {"type": "text", "num": "79", "text": "The lab technician must make sure that every microscope is covered before leaving. <b>(SEE)<\/b><br>The lab technician must __________ covered before leaving.", "auto": true, "answers": ["see to it that every microscope is", "see that every microscope is"]}, {"type": "text", "num": "80", "text": "The ship had barely left port when severe gales struck. <b>(SOONER)<\/b><br>No __________ severe gales struck.", "auto": true, "answers": ["sooner had the ship left port than"]}, {"type": "text", "num": "81", "text": "The committee will definitely not allow candidates to bring calculators into the hall. <b>(QUESTION)<\/b><br>There is __________ candidates to bring calculators into the hall.", "auto": true, "answers": ["no question of the committee allowing", "no question of the committee permitting"]}, {"type": "text", "num": "82", "text": "Nobody can be certain whether the tunnel will be completed ahead of schedule. <b>(DOUBT)<\/b><br>It remains __________ the tunnel will be completed ahead of schedule.", "auto": true, "answers": ["open to doubt whether", "in doubt whether", "a matter of doubt whether", "open to doubt as to whether", "in doubt as to whether"]}, {"type": "text", "num": "83", "text": "Residents simply assumed that the bus route would continue operating throughout the winter. <b>(GRANTED)<\/b><br>Residents __________ the bus route would continue operating throughout the winter.", "auto": true, "answers": ["took it for granted that", "simply took it for granted that"]}, {"type": "subheader", "title": "D.II - Guided Sentence Transformation (10 points)", "instructions": "For Questions 84 to 93, finish each of the following sentences in such a way that it means exactly the same as the sentence printed before it."}, {"type": "text", "num": "84", "text": "Without the lifeguard's swift intervention, the swimmer would have been swept out to sea.<br>Had __________ .", "auto": false, "ref": "it not been for the lifeguard's swift intervention, the swimmer would have been swept out to sea"}, {"type": "text", "num": "85", "text": "Historians believe that medieval merchants built the stone warehouse in the fourteenth century.<br>The stone warehouse __________ .", "auto": false, "ref": "is believed to have been built by medieval merchants in the fourteenth century"}, {"type": "text", "num": "86", "text": "The fog over the runway was so thick that all evening departures had to be diverted.<br>Such __________ .", "auto": false, "ref": "was the thickness of the fog over the runway that all evening departures had to be diverted (chấp nhận: was the density of the fog over the runway that ...)"}, {"type": "text", "num": "87", "text": "The city council really ought to replace those leaking water mains before summer.<br>It is high time __________ .", "auto": false, "ref": "the city council replaced those leaking water mains before summer"}, {"type": "text", "num": "88", "text": "I regret not consulting a structural engineer before removing that interior wall.<br>I would rather __________ .", "auto": false, "ref": "have consulted a structural engineer before removing that interior wall (chấp nhận: I had consulted a structural engineer before ...)"}, {"type": "text", "num": "89", "text": "The auditors did not notice the missing receipts until they compared the bank statements.<br>Not until __________ .", "auto": false, "ref": "the auditors compared the bank statements did they notice the missing receipts (chấp nhận: they compared the bank statements did the auditors notice the missing receipts)"}, {"type": "text", "num": "90", "text": "The coastal highway is far less congested than the northern ring road.<br>The coastal highway is nowhere __________ .", "auto": false, "ref": "near as congested as the northern ring road"}, {"type": "text", "num": "91", "text": "Enrolment in vocational engineering courses has risen steadily over the past five years.<br>There has __________ .", "auto": false, "ref": "been a steady rise in enrolment in vocational engineering courses over the past five years"}, {"type": "text", "num": "92", "text": "Her hesitation stemmed from a lack of reliable data rather than a fear of failure.<br>Her hesitation stemmed not so much __________ .", "auto": false, "ref": "from a fear of failure as (from) a lack of reliable data"}, {"type": "text", "num": "93", "text": "Although the technicians tried repeatedly to repair the turbine, they failed to restore power.<br>Try as __________ .", "auto": false, "ref": "the technicians might to repair the turbine, they failed to restore power (chấp nhận: they might to repair the turbine, the technicians failed to restore power)"}]}, {"id": "E", "nav": "Bonus", "bonus": true, "label": "BONUS: OPEN WRITING (10 bonus points)", "pending": false, "banner": "<h2>PHẦN II: BONUS WRITING (tối đa 10 điểm cộng)<\/h2><p>Phần này không bắt buộc, được chấm riêng và không nằm trong 110 điểm của đề chính thức nha.<\/p>", "blocks": [{"type": "subheader", "title": "Bonus Writing (10 bonus points)", "instructions": "Write a well-structured paragraph of 140 to 160 words on the topic below. This section is graded separately from the main test."}, {"type": "note", "html": "<strong>Lưu ý:<\/strong> Em có thể bỏ trống phần bonus và vẫn nộp bài bình thường nha."}, {"type": "essay", "num": "bonus", "title": "Bonus Writing (10 bonus points)", "minWords": 140, "maxWords": 160, "prompt": "Write a paragraph of about <strong>150 words<\/strong> (140 to 160 words) on the following topic:<br><br><em>Some people believe that secondary schools should replace traditional printed textbooks entirely with digital devices, while others think printed books still play an essential role in learning. Which view do you support? Give clear reasons and specific examples to support your opinion.<\/em><br><br><em>Barem chấm (10 điểm): Nội dung và lập luận (3) · Tổ chức và liên kết (2) · Từ vựng (2.5) · Ngữ pháp và chính tả (2.5).<\/em>"}, {"type": "reflection", "num": "reflection", "prompt": "Em đánh giá trải nghiệm học tập trong tháng 11 vừa qua như thế nào?", "commentPlaceholder": "Chia sẻ thêm điều em thích, điều em muốn cải thiện, hoặc bất kỳ điều gì em muốn nhắn gửi tới anh/chị...", "scale": [{"emoji": "😞", "label": "Chưa hài lòng"}, {"emoji": "😐", "label": "Tạm ổn"}, {"emoji": "🙂", "label": "Khá ổn"}, {"emoji": "😄", "label": "Hài lòng"}, {"emoji": "🤩", "label": "Rất hài lòng"}]}]}]}</script>
+<script>
+// ---------- Load data ----------
+const examData = JSON.parse(document.getElementById('examDataJson').textContent);
+// Lấy access key miễn phí tại https://web3forms.com (nhập đúng Gmail nhận bài, key sẽ gửi về hòm thư đó)
+const WEB3FORMS_KEY = "5b975045-2a48-4254-9c45-105514c204cb";
+let lastResultText = "";
+const EXAM_MINUTES = 90;
+const TOTAL_SECONDS = EXAM_MINUTES * 60;
+
+const examArea = document.getElementById('examArea');
+const navLinks = document.getElementById('navLinks');
+
+// registry of all answerable items: {id, kind:'mc'|'text'|'clozeText'|'clozeMc'|'essay', auto, num, partId, answers/answer, options, minWords, maxWords, refLabel}
+const registry = [];
+
+function normalize(str) {
+  return (str || '').toLowerCase().trim().replace(/[-\u2010\u2011\u2013\u2014]/g, ' ').replace(/[.,!?;:'"()\u2018\u2019\u201c\u201d]/g, '').replace(/\s+/g, ' ');
+}
+
+function stripTags(str) {
+  return (str || '').replace(/<[^>]+>/g, '');
+}
+
+function el(tag, className, html) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function renderClozeHtml(html, blanks, letterOnly) {
+  let out = html;
+  blanks.forEach(b => {
+    const token = '{{' + b.num + '}}';
+    let inputHtml = '';
+    if (b.kind === 'text') {
+      inputHtml = '<input type="text" class="inline-blank" id="ans_' + b.num + '" data-num="' + b.num + '" placeholder="(' + b.num + ')" autocomplete="off">';
+    } else {
+      let opts = '<option value="">(' + b.num + ')</option>';
+      b.options.forEach((opt, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        opts += '<option value="' + idx + '">' + (letterOnly ? letter : letter + '. ' + opt.replace(/"/g, '&quot;')) + '</option>';
+      });
+      inputHtml = '<select class="inline-blank" id="ans_' + b.num + '" data-num="' + b.num + '">' + opts + '</select>';
+    }
+    out = out.split(token).join(inputHtml);
+  });
+  return out;
+}
+
+function buildNavLinks() {
+  examData.parts.forEach(p => {
+    const a = document.createElement('a');
+    a.href = '#part-' + p.id;
+    a.textContent = p.nav || ('Phần ' + p.id);
+    navLinks.appendChild(a);
+  });
+}
+
+function renderExam() {
+  examData.parts.forEach(part => {
+    if (part.banner) examArea.appendChild(el('div', 'big-banner', part.banner));
+    const header = el('div', 'part-header', '<h2 id="part-' + part.id + '">' + part.label + '</h2>');
+    examArea.appendChild(header);
+
+    if (part.pending) {
+      if (part.pendingNote) examArea.appendChild(el('div', 'part-pending', part.pendingNote));
+      return;
+    }
+
+    part.blocks.forEach(block => {
+      if (block.type === 'subheader') {
+        examArea.appendChild(el('div', 'sub-header', block.title));
+        if (block.instructions) examArea.appendChild(el('div', 'sub-instructions', block.instructions));
+      } else if (block.type === 'note') {
+        examArea.appendChild(el('div', 'note-box', block.html));
+      } else if (block.type === 'reflection') {
+        const card = el('div', 'card reflection-card');
+        card.id = 'q_' + part.id + '_' + block.num;
+        let scaleHtml = '<div class="reflection-scale">';
+        block.scale.forEach((s, idx) => {
+          scaleHtml += '<label class="reflection-option"><input type="radio" name="reflectionRating" value="' + idx + '">' +
+            '<span class="reflection-emoji">' + s.emoji + '</span><span class="reflection-label">' + s.label + '</span></label>';
+        });
+        scaleHtml += '</div>';
+        let inner = '<div class="reflection-title">' + block.prompt + '</div>' + scaleHtml;
+        inner += '<textarea class="essay-area reflection-comment" id="reflectionComment" placeholder="' + (block.commentPlaceholder || '').replace(/"/g, '&quot;') + '"></textarea>';
+        card.innerHTML = inner;
+        examArea.appendChild(card);
+        card.querySelectorAll('.reflection-option input').forEach(inp => {
+          inp.addEventListener('change', () => {
+            card.querySelectorAll('.reflection-option').forEach(l => l.classList.remove('selected'));
+            inp.closest('.reflection-option').classList.add('selected');
+          });
+        });
+      } else if (block.type === 'audio') {
+        examArea.appendChild(buildAudioPlayer(block));
+      } else if (block.type === 'passage') {
+        examArea.appendChild(el('div', 'card passage-box', block.html));
+      } else if (block.type === 'mc') {
+        const card = el('div', 'card');
+        card.id = 'q_' + part.id + '_' + block.num;
+        let inner = '<div class="q-text"><span class="q-num">' + block.num + '</span>' + block.text + (block.auto ? '' : ' <span class="manual-tag">GV chấm</span>') + '</div>';
+        inner += '<div class="options-grid">';
+        block.options.forEach((opt, idx) => {
+          const letter = String.fromCharCode(65 + idx);
+          inner += '<label class="option-label"><input type="radio" name="mc_' + part.id + '_' + block.num + '" value="' + idx + '"> ' + letter + '. ' + opt.replace(/"/g, '&quot;') + '</label>';
+        });
+        inner += '</div>';
+        card.innerHTML = inner;
+        examArea.appendChild(card);
+        registry.push({ id: part.id + '_' + block.num, kind: 'mc', auto: block.auto, num: block.num, partId: part.id, bonus: !!part.bonus || !!block.optional, answer: block.answer, options: block.options, text: block.text });
+      } else if (block.type === 'text') {
+        const card = el('div', 'card');
+        card.id = 'q_' + part.id + '_' + block.num;
+        let inner = '<div class="q-text"><span class="q-num">' + block.num + '</span>' + block.text + (block.auto ? '' : ' <span class="manual-tag">GV chấm</span>') + '</div>';
+        inner += '<input type="text" class="text-input" id="ans_' + part.id + '_' + block.num + '" placeholder="Nhập câu trả lời" autocomplete="off">';
+        card.innerHTML = inner;
+        examArea.appendChild(card);
+        registry.push({ id: part.id + '_' + block.num, kind: 'text', auto: block.auto, num: block.num, partId: part.id, bonus: !!part.bonus || !!block.optional, alt: !!block.optional, answers: block.answers, ref: block.ref, text: block.text });
+      } else if (block.type === 'clozePassage') {
+        const card = el('div', 'card passage-box');
+        card.innerHTML = renderClozeHtml(block.html, block.blanks, block.letterOnly);
+        examArea.appendChild(card);
+        block.blanks.forEach(b => {
+          registry.push({
+            id: part.id + '_' + b.num, kind: b.kind === 'mc' ? 'clozeMc' : 'clozeText', auto: b.auto,
+            num: b.num, partId: part.id, bonus: !!part.bonus, answers: b.answers, answer: b.answer, options: b.options
+          });
+        });
+      } else if (block.type === 'essay') {
+        const card = el('div', 'card');
+        card.id = 'q_' + part.id + '_' + block.num;
+        let inner = '<div class="q-text"><span class="q-num">' + block.title + '</span> <span class="manual-tag">GV chấm</span></div>';
+        inner += '<div style="margin-top:8px;">' + block.prompt + '</div>';
+        inner += '<textarea class="essay-area" id="ans_' + part.id + '_' + block.num + '" placeholder="Viết bài luận của bạn ở đây..."></textarea>';
+        inner += '<div class="essay-meta" id="wordCount_' + part.id + '_' + block.num + '">0 từ</div>';
+        card.innerHTML = inner;
+        examArea.appendChild(card);
+        registry.push({ id: part.id + '_' + block.num, kind: 'essay', auto: false, num: block.num, partId: part.id, bonus: !!part.bonus || !!block.optional, alt: !!block.optional, minWords: block.minWords, maxWords: block.maxWords });
+      }
+    });
+  });
+}
+
+function getAnswerValue(item) {
+  if (item.kind === 'mc') {
+    const checked = document.querySelector('input[name="mc_' + item.partId + '_' + item.num + '"]:checked');
+    return checked ? parseInt(checked.value, 10) : null;
+  } else if (item.kind === 'text') {
+    const elx = document.getElementById('ans_' + item.partId + '_' + item.num);
+    return elx ? elx.value : '';
+  } else if (item.kind === 'clozeText') {
+    const elx = document.getElementById('ans_' + item.num);
+    return elx ? elx.value : '';
+  } else if (item.kind === 'clozeMc') {
+    const elx = document.getElementById('ans_' + item.num);
+    return elx && elx.value !== '' ? parseInt(elx.value, 10) : null;
+  } else if (item.kind === 'essay') {
+    const elx = document.getElementById('ans_' + item.partId + '_' + item.num);
+    return elx ? elx.value : '';
+  }
+  return '';
+}
+
+function isAnswered(item) {
+  const v = getAnswerValue(item);
+  if (item.kind === 'mc' || item.kind === 'clozeMc') return v !== null && v !== undefined;
+  return v && v.trim && v.trim() !== '';
+}
+
+function isCorrect(item) {
+  if (item.kind === 'mc' || item.kind === 'clozeMc') {
+    const v = getAnswerValue(item);
+    return v !== null && v === item.answer;
+  }
+  if (item.kind === 'text' || item.kind === 'clozeText') {
+    const v = normalize(getAnswerValue(item));
+    return (item.answers || []).some(a => normalize(a) === v);
+  }
+  return false;
+}
+
+function updateProgress() {
+  const main = registry.filter(i => !i.bonus), bon = registry.filter(i => i.bonus);
+  const a = main.filter(isAnswered).length, b = bon.filter(isAnswered).length;
+  const pct = main.length ? Math.round((a / main.length) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = a + ' / ' + main.length + ' câu đã trả lời (' + pct + '%)' + (bon.length ? ' · Phần bonus: ' + b + ' / ' + bon.length : '');
+  updateEssayWordCounts();
+}
+
+function updateEssayWordCounts() {
+  registry.filter(i => i.kind === 'essay').forEach(item => {
+    const elx = document.getElementById('ans_' + item.partId + '_' + item.num);
+    const label = document.getElementById('wordCount_' + item.partId + '_' + item.num);
+    if (!elx || !label) return;
+    const words = elx.value.trim() === '' ? 0 : elx.value.trim().split(/\s+/).length;
+    label.textContent = words + ' từ' + (item.minWords ? ' (yêu cầu ' + item.minWords + '-' + item.maxWords + ' từ)' : '');
+    label.classList.toggle('over-under', !!item.minWords && words > 0 && (words < item.minWords || words > item.maxWords));
+  });
+}
+
+examArea.addEventListener('change', () => { updateProgress(); saveState(); });
+examArea.addEventListener('input', () => { updateProgress(); saveState(); });
+document.getElementById('studentName').addEventListener('input', saveState);
+document.getElementById('studentName').addEventListener('input', () => document.querySelector('.name-box').classList.remove('error'));
+document.getElementById('studentName').addEventListener('change', saveState);
+
+// ---------- Audio player (max plays) ----------
+let audioPlays = {};
+const audioPlayers = [];
+
+function fmtAudioTime(s) {
+  if (!isFinite(s) || s < 0) s = 0;
+  return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+}
+
+function buildAudioPlayer(block) {
+  const max = block.maxPlays || 2;
+  const card = el('div', 'card audio-card');
+  card.innerHTML =
+    '<div class="audio-title">🎧 ' + block.title + '</div>' +
+    '<div class="audio-row"><button type="button" class="audio-btn"></button>' +
+    '<div class="audio-progress"><div class="audio-progress-fill"></div></div>' +
+    '<span class="audio-time">0:00</span></div>' +
+    '<div class="audio-plays"></div>';
+  const btn = card.querySelector('.audio-btn');
+  const fill = card.querySelector('.audio-progress-fill');
+  const timeEl = card.querySelector('.audio-time');
+  const playsEl = card.querySelector('.audio-plays');
+
+  const audio = new Audio();
+  audio.preload = 'auto';
+  audio.src = block.src;
+
+  const player = { id: block.id, audio: audio, state: 'idle', refresh: null };
+  const used = () => audioPlays[block.id] || 0;
+  let lastTime = 0;
+
+  player.refresh = function () {
+    const left = Math.max(0, max - used());
+    playsEl.textContent = 'Lượt nghe còn lại: ' + left + ' / ' + max;
+    playsEl.classList.toggle('empty', left === 0);
+    if (examLocked) { btn.disabled = true; btn.textContent = 'Đã nộp bài'; return; }
+    if (player.state === 'playing') { btn.disabled = false; btn.textContent = '⏸ Tạm dừng'; }
+    else if (player.state === 'paused') { btn.disabled = false; btn.textContent = '▶ Tiếp tục nghe'; }
+    else if (left === 0) { btn.disabled = true; btn.textContent = 'Đã hết lượt nghe'; }
+    else { btn.disabled = false; btn.textContent = used() === 0 ? '▶ Bấm để nghe' : '▶ Nghe lần ' + (used() + 1); }
+  };
+
+  btn.addEventListener('click', () => {
+    if (examLocked) return;
+    if (player.state === 'playing') { audio.pause(); return; }
+    if (player.state === 'paused') { audio.play().catch(() => {}); return; }   // nghe tiếp sau khi tạm dừng, không trừ lượt
+    if (used() >= max) return;
+    btn.disabled = true;
+    lastTime = 0;
+    audio.currentTime = 0;
+    const p = audio.play();
+    const started = () => {
+      audioPlays[block.id] = used() + 1;   // trừ lượt khi bắt đầu nghe từ đầu
+      player.state = 'playing';
+      saveState();
+      player.refresh();
+    };
+    if (p && p.then) {
+      p.then(started).catch(() => {
+        player.state = 'idle';
+        player.refresh();
+        playsEl.textContent = 'Không phát được audio. Kiểm tra mạng rồi thử lại (lượt nghe chưa bị trừ).';
+      });
+    } else { started(); }
+  });
+
+  // chặn tua: mọi lần nhảy vị trí đều bị đưa về điểm đang nghe
+  audio.addEventListener('seeking', () => {
+    if (Math.abs(audio.currentTime - lastTime) > 1) audio.currentTime = lastTime;
+  });
+  audio.addEventListener('ratechange', () => { if (audio.playbackRate !== 1) audio.playbackRate = 1; });
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.seeking) lastTime = audio.currentTime;
+    const d = audio.duration;
+    fill.style.width = (d && isFinite(d)) ? Math.min(100, (audio.currentTime / d) * 100) + '%' : '0%';
+    timeEl.textContent = fmtAudioTime(audio.currentTime) + (d && isFinite(d) ? ' / ' + fmtAudioTime(d) : '');
+  });
+  audio.addEventListener('pause', () => {
+    if (player.state === 'playing' && !audio.ended && !examLocked) { player.state = 'paused'; player.refresh(); }
+  });
+  audio.addEventListener('play', () => {
+    if (player.state === 'paused') { player.state = 'playing'; player.refresh(); }
+  });
+  audio.addEventListener('ended', () => {
+    player.state = 'idle';
+    lastTime = 0;
+    fill.style.width = '0%';
+    timeEl.textContent = '0:00';
+    player.refresh();
+  });
+
+  audioPlayers.push(player);
+  player.refresh();
+  return card;
+}
+
+function disableAudio() {
+  audioPlayers.forEach(p => { p.audio.pause(); p.state = 'idle'; p.refresh(); });
+}
+
+// ---------- Submit / grading ----------
+let examLocked = false;
+let emailSent = false;
+let sending = false;
+const SENT_MSG = 'Bài làm đã được nộp và gửi đến giáo viên. Em không cần làm thêm bước nào nữa nha.';
+
+function lockAllInputs() {
+  examArea.querySelectorAll('input, select, textarea').forEach(i => i.disabled = true);
+}
+
+function gradeExam() {
+  let autoScore = 0, autoTotal = 0, bonusScore = 0, bonusTotal = 0;
+  registry.forEach(item => {
+    if (!item.auto) return;
+    if (!['mc', 'clozeMc', 'text', 'clozeText'].includes(item.kind)) return;
+    const correct = isCorrect(item);
+    if (item.bonus) { bonusTotal++; if (correct) bonusScore++; }
+    else { autoTotal++; if (correct) autoScore++; }
+  });
+  return { autoScore, autoTotal, bonusScore, bonusTotal };
+}
+
+function getUnansweredList() {
+  const list = [];
+  registry.forEach(item => { if (!item.bonus && !isAnswered(item)) list.push(item); });
+  return list;
+}
+
+function doSubmit(skipSend) {
+  if (finalElapsed === null) { finalElapsed = getElapsedSeconds(); submittedAt = Date.now(); }
+  secondsLeft = Math.max(0, TOTAL_SECONDS - finalElapsed);
+  updateTimerDisplay();
+  examLocked = true;
+  lockAllInputs();
+  disableAudio();
+  document.body.classList.remove('exam-active');
+
+  const scoreBox = document.getElementById('scoreBox');
+  scoreBox.style.display = 'block';
+  scoreBox.innerHTML = '<p><strong>Em đã nộp bài.</strong></p><p>Thời gian hoàn thành bài: <strong>' + formatElapsedText(getElapsedSeconds()) + '</strong></p><p id="doneNote">Đang gửi bài cho giáo viên...</p>';
+  if (scoreBox.scrollIntoView) scoreBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  document.getElementById('submitBtn').disabled = true;
+  stopTimer();
+  saveState();
+
+  if (skipSend) {
+    if (!emailSent) showEmailStatus('Bài đã nộp nhưng chưa gửi được cho giáo viên. Bấm "Gửi lại bài cho giáo viên".', '#a8402d', true);
+    else showEmailStatus(SENT_MSG, '#1c6e4a', false);
+  } else {
+    sendResultEmail();
+  }
+}
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const nameEl = document.getElementById('studentName');
+  if (nameEl.value.trim() === '') {
+    const box = nameEl.closest('.name-box');
+    box.classList.add('error');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    nameEl.focus();
+    alert('Em nhớ nhập họ và tên trước khi nộp bài nha.');
+    return;
+  }
+  const unanswered = getUnansweredList();
+  if (unanswered.length > 0) {
+    const listBox = document.getElementById('unansweredList');
+    listBox.innerHTML = unanswered.map(i => 'Phần ' + i.partId + ' - Câu ' + i.num).join('<br>');
+    document.getElementById('confirmText').textContent = 'Bạn còn ' + unanswered.length + ' câu chưa trả lời:';
+    document.getElementById('confirmOverlay').style.display = 'flex';
+  } else {
+    doSubmit();
+  }
+});
+document.getElementById('backToExam').addEventListener('click', () => {
+  document.getElementById('confirmOverlay').style.display = 'none';
+});
+document.getElementById('confirmSubmitAnyway').addEventListener('click', () => {
+  document.getElementById('confirmOverlay').style.display = 'none';
+  doSubmit();
+});
+
+// ---------- Email (tự động gửi khi nộp bài) ----------
+function showEmailStatus(msg, color, showRetry) {
+  const status = document.getElementById('emailStatus');
+  status.style.display = 'block';
+  status.style.color = color;
+  status.textContent = msg;
+  const note = document.getElementById('doneNote');
+  if (note) note.textContent = msg;
+  document.getElementById('retryBtn').style.display = showRetry ? 'inline-block' : 'none';
+  document.getElementById('downloadBtn').style.display = showRetry ? 'inline-block' : 'none';
+  document.getElementById('retryBtn').disabled = false;
+}
+
+function postResult(payload, attempt) {
+  return fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.json().then(data => ({ ok: res.ok, data: data })))
+  .then(r => {
+    if (!r.ok || !r.data || r.data.success !== true) throw new Error('send failed');
+  })
+  .catch(err => {
+    if (attempt >= 3) throw err;
+    return new Promise(resolve => setTimeout(resolve, 1500 * attempt)).then(() => postResult(payload, attempt + 1));
+  });
+}
+
+function sendResultEmail() {
+  if (sending) return;
+  const name = document.getElementById('studentName').value.trim() || "Học sinh chưa ghi tên";
+  const { autoScore, autoTotal, bonusScore, bonusTotal } = gradeExam();
+
+  let lines = [];
+  lines.push("Học sinh: " + name);
+  lines.push("Đề: ADVANCED ENGLISH PROFICIENCY TEST - Kiểm tra cuối tháng 11 (Anh Chuyên 1)");
+  lines.push("Điểm tự động chấm (các câu có đáp án cố định): " + autoScore + " / " + autoTotal);
+  lines.push("Bonus Writing: GV chấm riêng (tối đa 10 điểm cộng, không tính vào 110 điểm)");
+  const elapsedSec = getElapsedSeconds();
+  const elapsedText = formatElapsedText(elapsedSec) + " (đồng hồ trên màn hình: " + formatTime(elapsedSec) + ", tối đa " + EXAM_MINUTES + " phút)";
+  lines.push("Thời gian hoàn thành bài: " + elapsedText);
+  lines.push("Nộp lúc: " + new Date(submittedAt || Date.now()).toLocaleString('vi-VN', { hour12: false }));
+  lines.push("Số lần rời khỏi trang khi làm bài: " + tabSwitchCount);
+  audioPlayers.forEach(p => {
+    lines.push("Lượt nghe " + p.id + ": " + (audioPlays[p.id] || 0) + " lần");
+  });
+  lines.push("");
+
+  examData.parts.forEach(part => {
+    if (part.pending) return;
+    lines.push("=== " + (part.bonus ? "BONUS WRITING" : "PHẦN " + part.id) + " ===");
+    registry.filter(i => i.partId === part.id).forEach(item => {
+      const v = getAnswerValue(item);
+      if (item.kind === 'essay') {
+        lines.push('Bonus Writing (GV chấm riêng):');
+        lines.push((v && v.trim() !== '') ? v.trim() : '(không trả lời)');
+        return;
+      }
+      let display = '';
+      if (item.kind === 'mc' || item.kind === 'clozeMc') {
+        display = (v !== null && v !== undefined) ? String.fromCharCode(65 + v) + (item.kind === 'mc' ? '. ' + stripTags(item.options[v]) : '') : '(không trả lời)';
+      } else {
+        display = (v && v.trim() !== '') ? v : '(không trả lời)';
+      }
+      let tag = '';
+      if (item.auto) {
+        if (isCorrect(item)) tag = ' [đúng]';
+        else tag = (item.kind === 'text' || item.kind === 'clozeText') ? ' [sai, GV xem lại]' : ' [sai]';
+      } else tag = ' [GV chấm]' + (item.ref ? ' | Đáp án tham khảo: ' + item.ref : '');
+      lines.push('Câu ' + item.num + '' + ': ' + display + tag);
+    });
+    lines.push('');
+  });
+
+  let reflectionBlock = null;
+  examData.parts.forEach(part => {
+    (part.blocks || []).forEach(b => { if (b.type === 'reflection') reflectionBlock = b; });
+  });
+  if (reflectionBlock) {
+    lines.push("=== PHẢN HỒI HỌC TẬP THÁNG 11 ===");
+    const checked = document.querySelector('input[name="reflectionRating"]:checked');
+    const ratingText = checked ? reflectionBlock.scale[parseInt(checked.value, 10)].label : '(chưa đánh giá)';
+    const commentEl = document.getElementById('reflectionComment');
+    const comment = commentEl && commentEl.value.trim() !== '' ? commentEl.value.trim() : '(không có)';
+    lines.push('Mức độ hài lòng: ' + ratingText);
+    lines.push('Chia sẻ thêm: ' + comment);
+    lines.push('');
+  }
+
+  lastResultText = lines.join("\n");
+  document.getElementById('retryBtn').style.display = 'none';
+
+  if (!WEB3FORMS_KEY || WEB3FORMS_KEY === "DAN_ACCESS_KEY_VAO_DAY") {
+    showEmailStatus('Bài đã nộp nhưng chưa gửi được cho giáo viên. Các em bấm "Tải bài làm về máy" và gửi file cho giáo viên nhé.', '#a8402d', true);
+    return;
+  }
+
+  sending = true;
+  showEmailStatus('Đang gửi bài cho giáo viên...', '#4b5b54', false);
+  postResult({
+    access_key: WEB3FORMS_KEY,
+    subject: "Kết quả bài kiểm tra tháng 11 - " + name + " - làm trong " + formatElapsedText(elapsedSec),
+    from_name: name,
+    name: name,
+    score: autoScore + " / " + autoTotal + " (chưa gồm các câu GV chấm và Bonus Writing)",
+    time_spent: elapsedText,
+    tab_switches: String(tabSwitchCount),
+    answers: lastResultText
+  }, 1)
+  .then(() => {
+    sending = false;
+    emailSent = true;
+    saveState();
+    showEmailStatus(SENT_MSG, '#1c6e4a', false);
+  })
+  .catch(() => {
+    sending = false;
+    showEmailStatus('Bài đã nộp nhưng gửi email thất bại. Kiểm tra mạng rồi bấm "Gửi lại bài cho giáo viên", hoặc tải bài làm về máy và gửi cho giáo viên.', '#a8402d', true);
+  });
+}
+function downloadResult() {
+  const nm = (document.getElementById('studentName').value.trim() || 'hoc-sinh').replace(/[^\w\-]+/g, '_');
+  const blob = new Blob([lastResultText || 'Chưa có dữ liệu bài làm.'], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bai-lam-thang-11-' + nm + '.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  if (!lastResultText) sendResultEmail();
+  downloadResult();
+});
+document.getElementById('retryBtn').addEventListener('click', sendResultEmail);
+
+// ---------- Timer ----------
+let secondsLeft = TOTAL_SECONDS;
+let startedAt = null;
+let finalElapsed = null;
+let submittedAt = null;
+let timerInterval = null;
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+}
+function getElapsedSeconds() {
+  if (finalElapsed !== null) return finalElapsed;
+  if (startedAt === null) return 0;
+  return Math.max(0, Math.min(TOTAL_SECONDS, Math.floor((Date.now() - startedAt) / 1000)));
+}
+function formatElapsedText(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return m + ' phút ' + String(sec).padStart(2, '0') + ' giây';
+}
+function updateTimerDisplay() {
+  const chip = document.getElementById('timerChip');
+  chip.textContent = formatTime(Math.max(secondsLeft, 0));
+  chip.classList.toggle('low', secondsLeft <= 300);
+  const elapsedChip = document.getElementById('elapsedChip');
+  if (elapsedChip) elapsedChip.textContent = 'Đã làm: ' + formatTime(getElapsedSeconds());
+}
+function tickTimer() {
+  secondsLeft = Math.max(0, TOTAL_SECONDS - getElapsedSeconds());
+  updateTimerDisplay();
+  saveState();
+  if (secondsLeft <= 0) {
+    stopTimer();
+    if (!examLocked) {
+      doSubmit();
+      alert('Đã hết ' + EXAM_MINUTES + ' phút làm bài. Bài làm đã được tự động nộp và gửi cho giáo viên.');
+    }
+  }
+}
+function startTimer() { timerInterval = setInterval(tickTimer, 1000); tickTimer(); }
+function stopTimer() { if (timerInterval) clearInterval(timerInterval); }
+
+// ---------- Tab switch / exit counter ----------
+let tabSwitchCount = 0;
+function registerSwitch() {
+  if (examLocked) return;
+  tabSwitchCount++;
+  document.getElementById('switchChip').textContent = 'Rời khỏi trang: ' + tabSwitchCount + ' lần';
+  saveState();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) registerSwitch(); });
+window.addEventListener('blur', registerSwitch);
+
+// ---------- Local persistence (autosave / resume) ----------
+const STORAGE_KEY = 'examState_ancChuyen2K1314_ktCuoiThang11_v1';
+
+function saveState() {
+  try {
+    const answers = {};
+    registry.forEach(item => { answers[item.id] = getAnswerValue(item); });
+    const reflectionChecked = document.querySelector('input[name="reflectionRating"]:checked');
+    const commentEl = document.getElementById('reflectionComment');
+    const nameEl = document.getElementById('studentName');
+    const state = {
+      studentName: nameEl ? nameEl.value : '',
+      answers: answers,
+      reflectionRating: reflectionChecked ? reflectionChecked.value : null,
+      reflectionComment: commentEl ? commentEl.value : '',
+      tabSwitchCount: tabSwitchCount,
+      startedAt: startedAt,
+      finalElapsed: finalElapsed,
+      submittedAt: submittedAt,
+      examLocked: examLocked,
+      emailSent: emailSent,
+      audioPlays: audioPlays,
+      savedAt: Date.now()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) { /* localStorage không khả dụng - bỏ qua autosave */ }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function restoreState() {
+  const state = loadState();
+  if (!state) return;
+
+  const nameEl = document.getElementById('studentName');
+  if (nameEl && state.studentName) nameEl.value = state.studentName;
+
+  registry.forEach(item => {
+    const v = state.answers ? state.answers[item.id] : undefined;
+    if (v === null || v === undefined || v === '') return;
+    if (item.kind === 'mc') {
+      const inputEl = document.querySelector('input[name="mc_' + item.partId + '_' + item.num + '"][value="' + v + '"]');
+      if (inputEl) inputEl.checked = true;
+    } else if (item.kind === 'clozeMc' || item.kind === 'clozeText') {
+      const elx = document.getElementById('ans_' + item.num);
+      if (elx) elx.value = v;
+    } else {
+      const elx = document.getElementById('ans_' + item.partId + '_' + item.num);
+      if (elx) elx.value = v;
+    }
+  });
+
+  if (state.reflectionRating !== null && state.reflectionRating !== undefined) {
+    const radio = document.querySelector('input[name="reflectionRating"][value="' + state.reflectionRating + '"]');
+    if (radio) {
+      radio.checked = true;
+      const label = radio.closest('.reflection-option');
+      if (label) label.classList.add('selected');
+    }
+  }
+  const commentEl = document.getElementById('reflectionComment');
+  if (commentEl && state.reflectionComment) commentEl.value = state.reflectionComment;
+
+  if (typeof state.tabSwitchCount === 'number') {
+    tabSwitchCount = state.tabSwitchCount;
+    document.getElementById('switchChip').textContent = 'Rời khỏi trang: ' + tabSwitchCount + ' lần';
+  }
+  if (typeof state.startedAt === 'number') startedAt = state.startedAt;
+  if (typeof state.finalElapsed === 'number') { finalElapsed = state.finalElapsed; submittedAt = state.submittedAt || null; }
+  updateTimerDisplay();
+
+  if (state.audioPlays && typeof state.audioPlays === 'object') {
+    audioPlays = state.audioPlays;
+    audioPlayers.forEach(p => p.refresh());
+  }
+  emailSent = !!state.emailSent;
+
+  if (state.examLocked) {
+    doSubmit(true);
+  }
+}
+
+window.addEventListener('beforeunload', saveState);
+
+// ---------- Anti-copy deterrents ----------
+let toastTimeout = null;
+function showCopyToast() {
+  const toast = document.getElementById('copyToast');
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+document.addEventListener('contextmenu', (e) => { e.preventDefault(); showCopyToast(); });
+document.addEventListener('copy', (e) => { e.preventDefault(); showCopyToast(); });
+document.addEventListener('cut', (e) => { e.preventDefault(); showCopyToast(); });
+document.addEventListener('selectstart', (e) => {
+  const tag = e.target.tagName;
+  if (tag !== 'INPUT' && tag !== 'TEXTAREA') e.preventDefault();
+});
+document.addEventListener('keydown', (e) => {
+  const key = e.key ? e.key.toLowerCase() : '';
+  const blockedCombo = (e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'x'].includes(key);
+  const devTools = key === 'f12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key));
+  if (blockedCombo || devTools) {
+    e.preventDefault();
+    showCopyToast();
+  }
+});
+
+// ---------- Init ----------
+// ---------- Theme (giao diện gốc / Giáng sinh) ----------
+const THEME_KEY = 'ancTheme_ktThang11';
+const themeBtn = document.getElementById('themeBtn');
+function paintThemeBtn() {
+  const x = document.documentElement.classList.contains('theme-xmas');
+  themeBtn.textContent = x ? '🎨 Giao diện gốc' : '🎄 Giao diện Giáng sinh';
+  themeBtn.setAttribute('aria-pressed', x ? 'true' : 'false');
+}
+themeBtn.addEventListener('click', () => {
+  const on = document.documentElement.classList.toggle('theme-xmas');
+  try { localStorage.setItem(THEME_KEY, on ? 'xmas' : 'classic'); } catch (e) {}
+  paintThemeBtn();
+});
+paintThemeBtn();
+
+buildNavLinks();
+renderExam();
+restoreState();
+if (startedAt === null) startedAt = Date.now();
+saveState();
+updateProgress();
+if (!examLocked) {
+  document.body.classList.add('exam-active');
+  startTimer();
+}
+
+</script>
+</body>
+</html>
